@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ReadPass">
+  <rect width="512" height="512" rx="112" fill="#1c1917"/>
+  <path d="M128 150c0-11 9-20 20-20h88c18 0 34 7 46 19 12-12 28-19 46-19h56c11 0 20 9 20 20v196c0 11-9 20-20 20h-64c-14 0-26 5-36 15l-2 2-2-2c-10-10-22-15-36-15h-96c-11 0-20-9-20-20V150z" fill="#fffefc"/>
+  <path d="M256 162v208" stroke="#d6d3d1" stroke-width="12" stroke-linecap="round"/>
+  <path d="M292 250l26 26 52-56" fill="none" stroke="#10b981" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="92" r="26" fill="#f59e0b"/>
+</svg>

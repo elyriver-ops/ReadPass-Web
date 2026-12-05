@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "ReadPass",
+  "short_name": "ReadPass",
+  "description": "A calm family learning workspace for parents and children.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#faf9f7",
+  "theme_color": "#1c1917",
+  "orientation": "any",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

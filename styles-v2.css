@@ -1,0 +1,903 @@
+/* ============================================================
+   ReadPass V2 enhancement styles
+   Keeps the existing Tailwind look, adds the neutral auth theme,
+   responsive fixes, and small playful touches for children.
+   ============================================================ */
+
+:root {
+  --rp-accent: #4f46e5;
+  --rp-accent-soft: #eef2ff;
+  --rp-accent-dark: #3730a3;
+  --rp-ink: #1c1917;
+  --rp-muted: #78716c;
+  --rp-line: #e7e5e4;
+  --rp-paper: #faf9f7;
+  --rp-paper-strong: #f3f1ed;
+}
+
+body[data-accent="emerald"] { --rp-accent: #059669; --rp-accent-soft: #ecfdf5; --rp-accent-dark: #065f46; }
+body[data-accent="violet"] { --rp-accent: #7c3aed; --rp-accent-soft: #f5f3ff; --rp-accent-dark: #5b21b6; }
+body[data-accent="sky"] { --rp-accent: #0284c7; --rp-accent-soft: #f0f9ff; --rp-accent-dark: #075985; }
+body[data-accent="rose"] { --rp-accent: #e11d48; --rp-accent-soft: #fff1f2; --rp-accent-dark: #9f1239; }
+body[data-accent="amber"] { --rp-accent: #d97706; --rp-accent-soft: #fffbeb; --rp-accent-dark: #92400e; }
+
+/* Accent remapping for the parent workspace without rewriting every class. */
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .bg-indigo-600 { background-color: var(--rp-accent) !important; }
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .hover\:bg-indigo-500:hover { background-color: var(--rp-accent) !important; filter: brightness(1.08); }
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .text-indigo-700,
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .text-indigo-600 { color: var(--rp-accent) !important; }
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .bg-indigo-50 { background-color: var(--rp-accent-soft) !important; }
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .border-indigo-600 { border-color: var(--rp-accent) !important; }
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .border-indigo-500 { border-color: var(--rp-accent) !important; }
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .ring-indigo-500\/15 { --tw-ring-color: color-mix(in srgb, var(--rp-accent) 15%, transparent) !important; }
+body[data-accent]:not([data-accent="indigo"]) #parentAppShell .from-indigo-600 { --tw-gradient-from: var(--rp-accent) !important; --tw-gradient-to: color-mix(in srgb, var(--rp-accent) 55%, #7c3aed) !important; }
+
+/* ============================================================
+   Neutral, professional auth experience
+   ============================================================ */
+.rp-auth-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 540px at 10% -10%, #eef2ff 0%, rgba(238, 242, 255, 0) 62%),
+    radial-gradient(760px 520px at 100% 110%, #fdf1e3 0%, rgba(253, 241, 227, 0) 60%),
+    #f6f5f2;
+  color: #211d3b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.rp-auth-card {
+  width: 100%;
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #ffffff;
+  border: 1px solid rgba(33, 29, 59, 0.08);
+  border-radius: 1.75rem;
+  box-shadow:
+    0 44px 90px -52px rgba(33, 29, 59, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .rp-auth-card { grid-template-columns: 0.94fr 1.06fr; }
+}
+
+.rp-auth-brand {
+  position: relative;
+  overflow: hidden;
+  color: #f7f6ff;
+  padding: clamp(1.6rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(520px 320px at 88% 6%, rgba(245, 158, 11, 0.22), transparent 60%),
+    radial-gradient(460px 380px at 0% 100%, rgba(99, 102, 241, 0.5), transparent 62%),
+    linear-gradient(155deg, #211d3b 0%, #2a2550 48%, #36306b 100%);
+}
+
+.rp-auth-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.rp-auth-brand::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: -150px;
+  bottom: -160px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.035), 0 0 0 80px rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+.rp-auth-brand .rp-brand-mark {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, #ffffff 0%, #efedff 100%);
+  color: #3730a3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.rp-auth-brand h1,
+.rp-auth-brand h2,
+.rp-auth-brand p,
+.rp-auth-brand span { color: inherit; }
+
+.rp-auth-kicker {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: rgba(247, 246, 255, 0.6);
+}
+.rp-auth-form-panel .rp-auth-kicker { color: #8b8697; }
+
+.rp-auth-bullet {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(247, 246, 255, 0.82);
+}
+
+.rp-auth-bullet svg { flex: 0 0 auto; color: #fcd34d; }
+
+.rp-auth-form-panel {
+  padding: clamp(1.4rem, 3.2vw, 2.6rem);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rp-auth-lock {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.9rem;
+  background: #f4f2ff;
+  border: 1px solid #e4e0fb;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.rp-auth-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #57534e;
+  margin-bottom: 0.4rem;
+}
+
+.rp-auth-input {
+  width: 100%;
+  background: #fbfaf9;
+  border: 1px solid #e4e1db;
+  border-radius: 0.85rem;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+  color: #211d3b;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.rp-auth-input::placeholder { color: #a8a29e; }
+
+.rp-auth-input:hover { border-color: #d5d0c8; }
+
+.rp-auth-input:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+}
+
+.rp-auth-input:disabled { background: #f5f5f4; color: #a8a29e; }
+
+.rp-auth-btn {
+  width: 100%;
+  border-radius: 0.9rem;
+  padding: 0.88rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.rp-auth-btn:active { transform: translateY(1px); }
+
+.rp-auth-btn-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 30px -16px rgba(79, 70, 229, 0.75);
+}
+.rp-auth-btn-primary:hover {
+  background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%);
+  box-shadow: 0 18px 34px -16px rgba(67, 56, 202, 0.85);
+}
+
+.rp-auth-btn-secondary {
+  background: #f5f4f1;
+  color: #44403c;
+  border-color: #e7e5e4;
+}
+.rp-auth-btn-secondary:hover { background: #edeae4; }
+
+.rp-auth-btn-accent {
+  background: #3730a3;
+  color: #f7f6ff;
+}
+.rp-auth-btn-accent:hover { background: #312e81; }
+
+.rp-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #a8a29e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.rp-auth-divider::before,
+.rp-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e7e5e4;
+}
+
+.rp-auth-google svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.rp-auth-role {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  border-radius: 1rem;
+  border: 1px solid #e8e6e1;
+  background: #fbfaf9;
+  padding: 0.8rem 0.9rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.rp-auth-role:hover { border-color: #cfc9f5; background: #ffffff; }
+.rp-auth-role.is-active {
+  border-color: #6366f1;
+  background: #f5f3ff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.rp-auth-role-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.7rem;
+  background: #ffffff;
+  border: 1px solid #e8e6e1;
+  color: #4f46e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.rp-auth-role.is-active .rp-auth-role-icon {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.rp-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.3rem;
+  background: #f4f2ee;
+  border: 1px solid #e8e6e1;
+  border-radius: 0.95rem;
+}
+
+.rp-auth-tab {
+  border-radius: 0.68rem;
+  padding: 0.55rem 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #8a847b;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.rp-auth-tab:hover { color: #3730a3; }
+.rp-auth-tab.is-active {
+  background: #ffffff;
+  color: #3730a3;
+  box-shadow: 0 1px 2px rgba(33, 29, 59, 0.1), 0 0 0 1px rgba(99, 102, 241, 0.08);
+}
+
+.rp-auth-demo {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 1rem;
+  padding: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+.rp-auth-demo button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f6ff;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+.rp-auth-demo button:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.rp-auth-demo button .text-stone-300 { color: rgba(199, 210, 254, 0.75) !important; }
+.rp-auth-demo .text-stone-400 { color: rgba(199, 210, 254, 0.6) !important; }
+
+.rp-auth-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border-radius: 1rem;
+  border: 1px solid #ece9e3;
+  background: #faf9f7;
+  padding: 0.85rem 0.95rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #57534e;
+}
+
+.rp-auth-note-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.7rem;
+  background: #ffffff;
+  border: 1px solid #ece9e3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex: 0 0 auto;
+}
+
+.rp-auth-verified {
+  border-radius: 1rem;
+  border: 1px solid #bbf7d0;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+  padding: 0.95rem 1rem;
+}
+
+.rp-auth-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rp-qr-stage {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fbfaf9 0%, #f4f2ee 100%);
+  border: 1px dashed #d6d2ca;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.rp-qr-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rp-verify-hint {
+  border-radius: 0.85rem;
+  border: 1px solid #e4e0fb;
+  background: #f5f3ff;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.72rem;
+  color: #4c4a6a;
+  line-height: 1.5;
+}
+
+.rp-code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+}
+
+/* ============================================================
+   Layout utilities / fixes
+   ============================================================ */
+.w-68 { width: 17rem; }
+.h-18 { height: 4.5rem; }
+
+.parent-sidebar {
+  transition: transform 0.2s ease, width 0.2s ease;
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .parent-sidebar { box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.35); }
+}
+
+.rp-scroll-x {
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rp-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+.rp-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rp-truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Parent navigation */
+.rp-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: #57534e;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  text-align: left;
+}
+.rp-nav-item:hover { background: #f5f5f4; color: #1c1917; }
+.rp-nav-item.is-active { background: var(--rp-accent-soft); color: var(--rp-accent-dark); font-weight: 800; }
+.rp-nav-item .rp-nav-count {
+  margin-left: auto;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #f5f5f4;
+  color: #78716c;
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rp-nav-item.is-active .rp-nav-count { background: color-mix(in srgb, var(--rp-accent) 14%, #fff); color: var(--rp-accent-dark); }
+
+.rp-nav-group-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: #a8a29e;
+  padding: 0.75rem 0.75rem 0.3rem;
+}
+
+/* Child avatar photo helpers */
+.rp-avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+.rp-photo-ring { box-shadow: 0 0 0 3px rgba(255,255,255,0.95), 0 10px 24px -12px rgba(28,25,23,0.35); }
+
+/* Chat */
+.rp-chat-feed {
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+.rp-message-bubble { word-break: break-word; overflow-wrap: anywhere; }
+.rp-message-bubble img { max-width: 100%; border-radius: 0.8rem; }
+.rp-voice-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.rp-voice-recording audio { width: 190px; max-width: 56vw; height: 32px; }
+
+@media (max-width: 767px) {
+  .rp-chat-feed { max-height: 46vh; }
+  .rp-message-bubble { max-width: 88% !important; }
+}
+
+/* Materials / previews */
+.rp-media-frame {
+  width: 100%;
+  min-height: 280px;
+  max-height: 62vh;
+  border: 0;
+  background: #0f172a;
+}
+.rp-doc-reader {
+  max-height: 58vh;
+  overflow-y: auto;
+  white-space: normal;
+  line-height: 1.7;
+}
+.rp-doc-reader h1, .rp-doc-reader h2, .rp-doc-reader h3 { font-weight: 800; margin: 0.8rem 0 0.4rem; }
+.rp-doc-reader p { margin: 0.5rem 0; }
+
+.rp-file-drop {
+  border: 1px dashed #d6d3d1;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #faf9f7;
+}
+
+/* Child dashboard */
+.rp-child-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.rp-child-card:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -24px rgba(28,25,23,0.35); }
+
+.rp-confetti {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  font-size: 1.2rem;
+  animation: rpConfetti 1.8s ease-out forwards;
+}
+@keyframes rpConfetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-140px) rotate(220deg); opacity: 0; }
+}
+
+.rp-badge-unlocked { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fcd34d; }
+.rp-badge-locked { filter: grayscale(0.4); opacity: 0.6; }
+
+/* Slightly larger touch targets on small screens */
+@media (max-width: 640px) {
+  .rp-touch { min-height: 42px; }
+  .rp-auth-card { border-radius: 1.25rem; }
+  .rp-auth-brand { padding: 1.4rem; }
+  .rp-auth-form-panel { padding: 1.25rem; }
+}
+
+/* Compact the brand panel on phones so the form is easy to reach */
+@media (max-width: 767px) {
+  .rp-auth-sub,
+  .rp-auth-features { display: none; }
+  .rp-auth-brand .rp-auth-hide-sm { display: none; }
+  .rp-auth-headline { font-size: 1.25rem !important; }
+  .rp-auth-brand .mt-9 { margin-top: 1.5rem; }
+}
+
+/* Parent dark mode: keep auth forms/inputs readable */
+body.parent-dark .rp-auth-page {
+  background:
+    radial-gradient(900px 540px at 10% -10%, #eef2ff 0%, rgba(238, 242, 255, 0) 62%),
+    radial-gradient(760px 520px at 100% 110%, #fdf1e3 0%, rgba(253, 241, 227, 0) 60%),
+    #f6f5f2;
+  color: #211d3b;
+}
+body.parent-dark .rp-auth-card { background: #ffffff; border-color: rgba(33, 29, 59, 0.08); }
+body.parent-dark .rp-auth-form-panel { background: #ffffff; }
+body.parent-dark .rp-auth-input { background: #fbfaf9; color: #211d3b; border-color: #e4e1db; }
+body.parent-dark .rp-auth-label { color: #57534e; }
+body.parent-dark .rp-auth-tabs { background: #f4f2ee; border-color: #e8e6e1; }
+body.parent-dark .rp-auth-tab { color: #8a847b; }
+body.parent-dark .rp-auth-tab.is-active { background: #ffffff; color: #3730a3; }
+body.parent-dark .rp-auth-role { background: #fbfaf9; border-color: #e8e6e1; }
+body.parent-dark .rp-auth-role.is-active { background: #f5f3ff; border-color: #6366f1; }
+body.parent-dark .rp-auth-role .text-slate-900 { color: #211d3b !important; }
+body.parent-dark .rp-auth-role .text-slate-500 { color: #78716c !important; }
+body.parent-dark .rp-auth-form-panel h3,
+body.parent-dark .rp-auth-form-panel .text-slate-900 { color: #211d3b !important; }
+body.parent-dark .rp-auth-form-panel p,
+body.parent-dark .rp-auth-form-panel .text-slate-500 { color: #78716c !important; }
+body.parent-dark .rp-auth-form-panel .text-slate-300 { color: #57534e !important; }
+body.parent-dark .rp-auth-form-panel .bg-slate-50 { background: #faf9f7 !important; }
+body.parent-dark .rp-auth-form-panel .bg-slate-100 { background: #f5f5f4 !important; }
+body.parent-dark .rp-auth-form-panel .border-slate-200 { border-color: #e7e5e4 !important; }
+
+/* Keep the parent workspace readable in dark mode */
+body.parent-dark #parentAppShell header,
+body.parent-dark #parentAppShell .surface-card { background-color: #111827 !important; }
+body.parent-dark #parentAppShell .text-slate-500 { color: #94a3b8 !important; }
+body.parent-dark #parentAppShell .text-slate-400 { color: #94a3b8 !important; }
+body.parent-dark #parentAppShell .bg-slate-50 { background-color: #0f172a !important; }
+body.parent-dark #parentAppShell .bg-slate-100 { background-color: #1e293b !important; }
+body.parent-dark #parentAppShell .border-slate-200,
+body.parent-dark #parentAppShell .border-slate-100 { border-color: #1e293b !important; }
+body.parent-dark #parentAppShell input,
+body.parent-dark #parentAppShell select,
+body.parent-dark #parentAppShell textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
+
+/* Overview voice-player card must wrap its header inside narrow grid columns */
+#overviewPlayerContainer .surface-card { min-width: 0; }
+#overviewPlayerContainer .surface-card > div:first-child { flex-wrap: wrap; }
+#overviewPlayerContainer .surface-card > div:first-child > div:first-child { min-width: 0; }
+
+/* Chat composers must be allowed to shrink on narrow phones */
+#parentChatInput,
+#childChatInput {
+  min-width: 0;
+}
+
+/* Keep notification popovers inside the viewport on phones */
+@media (max-width: 640px) {
+  #parentNotifDropdown,
+  #childNotifDropdown {
+    position: fixed;
+    left: 0.5rem;
+    right: 0.5rem;
+    top: 4.5rem;
+    width: auto;
+    max-height: 62vh;
+    overflow-y: auto;
+  }
+}
+
+/* Compact child header on phones */
+@media (max-width: 640px) {
+  #childTopBar {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+  #childTopBar > div:first-child {
+    min-width: 0;
+    gap: 0.5rem;
+  }
+  #childTopBar > div:first-child > div {
+    min-width: 0;
+  }
+  #childHeaderGreeting {
+    display: block;
+    max-width: 7.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #childHeaderBadge,
+  #childHeaderMotivation {
+    display: none !important;
+  }
+  #childTopBar > div:last-child {
+    gap: 0.35rem;
+  }
+  #childTopBar > div:last-child button[onclick="openChildCustomizerModal()"] {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  #childTopBar {
+    padding: 0.45rem 0.6rem;
+  }
+  #childHeaderGreeting {
+    max-width: 5.4rem;
+    font-size: 0.78rem;
+  }
+  #childTopBar > div:last-child .px-3 {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* Compact parent header on phones so controls never overflow */
+@media (max-width: 640px) {
+  #parentAppShell header {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    gap: 0.4rem;
+  }
+  #parentAppShell header > div:first-child {
+    min-width: 0;
+    gap: 0.375rem;
+  }
+  #parentAppShell header > div:last-child {
+    gap: 0.35rem;
+  }
+  #parentAppShell #childProfileSelect {
+    max-width: 108px;
+    text-overflow: ellipsis;
+  }
+  #parentAppShell #globalLockToggleBtn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #parentAppShell #childProfileSelect {
+    max-width: 82px;
+  }
+  #parentAppShell header .w-11.h-11 {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+/* Print/download helpers */
+@media print {
+  #parentAppShell aside, #parentAppShell header, #parentAppShell .no-print { display: none !important; }
+}
+
+/* ============================================================
+   Mobile app shell: safe areas, bottom navigation, touch sizing
+   ============================================================ */
+:root {
+  --rp-safe-top: env(safe-area-inset-top, 0px);
+  --rp-safe-right: env(safe-area-inset-right, 0px);
+  --rp-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --rp-safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Bottom tab bar (phones/tablets only) */
+.rp-mobile-nav { display: none; }
+
+@media (max-width: 1023px) {
+  .rp-mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.15rem;
+    padding: 0.35rem 0.4rem calc(0.35rem + var(--rp-safe-bottom));
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid #e7e5e4;
+    box-shadow: 0 -14px 34px -24px rgba(15, 23, 42, 0.45);
+  }
+
+  .rp-mobile-nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    min-height: 48px;
+    padding: 0.3rem 0.15rem;
+    border-radius: 0.8rem;
+    color: #78716c;
+    font-size: 0.6rem;
+    font-weight: 750;
+    line-height: 1.1;
+    touch-action: manipulation;
+  }
+
+  .rp-mobile-nav-item.is-active {
+    color: var(--rp-accent-dark);
+    background: var(--rp-accent-soft);
+  }
+
+  .rp-mobile-nav-badge {
+    position: absolute;
+    top: 0.1rem;
+    left: calc(50% + 0.25rem);
+    min-width: 1rem;
+    height: 1rem;
+    padding: 0 0.22rem;
+    border-radius: 999px;
+    background: #e11d48;
+    color: #fff;
+    font-size: 0.55rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Keep the last row of content clear of the fixed tab bar. */
+  #parentAppShell main {
+    padding-bottom: calc(5.75rem + var(--rp-safe-bottom)) !important;
+  }
+
+  #parentAppShell header {
+    min-height: 4.5rem;
+    height: auto;
+    padding-top: calc(0.35rem + var(--rp-safe-top));
+    padding-bottom: 0.35rem;
+  }
+
+  #childAppShell #childTopBar {
+    padding-top: calc(0.5rem + var(--rp-safe-top));
+  }
+
+  #sidebar {
+    padding-top: var(--rp-safe-top);
+    padding-bottom: var(--rp-safe-bottom);
+  }
+
+  #toastBanner {
+    bottom: calc(5.75rem + var(--rp-safe-bottom)) !important;
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .rp-auth-page {
+    padding-top: var(--rp-safe-top);
+    padding-bottom: var(--rp-safe-bottom);
+  }
+
+  /* Dialogs should scroll inside the visible area above the keyboard/nav bar. */
+  [id$="Modal"] {
+    padding: calc(0.5rem + var(--rp-safe-top)) 0.5rem calc(0.5rem + var(--rp-safe-bottom));
+  }
+
+  [id$="Modal"] > div {
+    max-height: calc(100dvh - 1rem - var(--rp-safe-top) - var(--rp-safe-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The sidebar and bottom bar already expose these actions. */
+  #parentAppShell header button[onclick="openPreviewModal()"] {
+    display: none !important;
+  }
+
+  #parentAppShell header #childProfileSelect {
+    font-size: 0.75rem;
+  }
+
+  /* 16px prevents mobile browsers/WebView from zooming focused inputs. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button,
+  [role="button"],
+  .rp-nav-item,
+  .rp-mobile-nav-item {
+    touch-action: manipulation;
+  }
+}
+
